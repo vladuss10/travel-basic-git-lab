@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Выбор и заказ путешествия</title>
+    <link rel="stylesheet" href="CSS/normalize.css">
+    <link rel="stylesheet" href="CSS/style.css">
+    <link rel="stylesheet" href="CSS/pass.css">
+  </head>
+  <body id="top">
+    <header>
+      <p class="site-title">
+        <img src="images/compass.svg" alt="" width="30" height="30">
+        Путешествия
+      </p>
+      <nav>
+        <a href="index.html">Главная</a>
+        <a href="index.html#order">Заказ путешествия</a>
+        <a href="form.html" target="_blank" rel="noopener"> Регистрация </a>
+      </nav>
+    </header>
+
+    <main>
+      <h1>Выбор и заказ путешествия</h1>
+      <p>Выберите интересное направление и заполните учебную заявку.</p>
+      <p>Программы и цены приведены для примера.</p>
+
+      <!-- Лаба по анимации. Основа — сюжет «Перекрёсток» из road.html. -->
+      <section class="pass-trip">
+        <h2>Дорога в Доломиты</h2>
+        <input id="pass-pause" type="checkbox">
+        <label for="pass-pause">Пауза анимации</label>
+        <div class="pass-scene" role="img" aria-label="Автобус поднимается по горной дороге и ждёт, пока откроется шлагбаум.">
+          <div class="cloud cloud-1"></div>
+          <div class="cloud cloud-2"></div>
+          <div class="mountains"></div>
+          <div class="pass-slope">
+            <div class="road"><div class="road-line"></div></div>
+            <div class="pass-post">Перевал</div>
+            <div class="gate"><div class="gate-arm"></div></div>
+            <div class="car">
+              <div class="car-top"></div>
+              <div class="car-window"></div>
+              <div class="car-body"></div>
+              <div class="wheel wheel-left"></div>
+              <div class="wheel wheel-right"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="tours">
+        <h2>Наши путешествия</h2>
+
+        <article class="tour">
+          <h3>Доломитовые Альпы</h3>
+          <span class="tour-label">7 дней</span>
+          <figure>
+            <img class="tour-photo" src="images/alps.jpg"
+              alt="Озеро и горы Доломитовых Альп" width="720" height="500">
+            <figcaption>Италия — горы, озёра и прогулки.</figcaption>
+          </figure>
+          <p>Поездка для тех, кто любит природу и пешие маршруты.</p>
+          <p><strong>Стоимость от 89 000 рублей за человека.</strong></p>
+          <a href="#order">Перейти к заказу</a>
+        </article>
+
+        <article class="tour">
+          <h3>Отдых на Бали</h3>
+          <span class="tour-label">10 дней</span>
+          <figure>
+            <img class="tour-photo" src="images/beach.jpg"
+              alt="Песчаный пляж и море на закате" width="720" height="500">
+            <figcaption>Море и пляжный отдых. Иллюстрация к поездке.</figcaption>
+          </figure>
+          <p>Спокойный отдых у океана и знакомство с островом.</p>
+          <p><strong>Стоимость от 119 000 рублей за человека.</strong></p>
+          <a href="#order">Перейти к заказу</a>
+        </article>
+
+        <article class="tour">
+          <h3>Путешествие по Исландии</h3>
+          <span class="tour-label">8 дней</span>
+          <figure>
+            <img class="tour-photo" src="images/iceland.jpg"
+              alt="Водопад и зелёные скалы в Исландии" width="720" height="500">
+            <figcaption>Исландия — водопады и необычные пейзажи.</figcaption>
+          </figure>
+          <p>Поездка вдоль побережья с остановками у природных достопримечательностей.</p>
+          <p><strong>Стоимость от 149 000 рублей за человека.</strong></p>
+          <a href="#order">Перейти к заказу</a>
+        </article>
+      </section>
+
+      <section>
+        <h2>Условия путешествия</h2>
+        <!-- Высота ограничена, длинный текст можно прокручивать. -->
+        <div class="conditions">
+          <p>Стоимость зависит от выбранного направления, дат поездки и размещения.</p>
+          <p>В примерную программу входят проживание и завтраки. Перелёт оплачивается отдельно.</p>
+          <p>Перед настоящим бронированием нужно уточнить наличие мест, документы и условия отмены.</p>
+        </div>
+      </section>
+
+      <section id="order">
+        <h2>Заказ путешествия</h2>
+        <p>Это учебная форма. Используйте вымышленные данные.</p>
+        <form action="result.html" method="get">
+          <div class="field">
+            <label class="required-label" for="tour">Направление</label>
+            <select id="tour" name="tour" required>
+              <option value="">Выберите направление</option>
+              <option value="alps">Доломитовые Альпы</option>
+              <option value="bali">Бали</option>
+              <option value="iceland">Исландия</option>
+            </select>
+          </div>
+          <div class="field">
+            <label class="required-label" for="departure">Дата поездки</label>
+            <input id="departure" name="departure" type="date" required>
+          </div>
+          <div class="field">
+            <label class="required-label" for="travelers">Количество человек</label>
+            <input id="travelers" name="travelers" type="number"
+              min="1" max="10" placeholder="Например, 2" required>
+          </div>
+          <div class="field">
+            <label class="required-label" for="order-email">Электронная почта</label>
+            <input id="order-email" name="email" type="email"
+              placeholder="student@example.com" required>
+          </div>
+          <button type="submit">✓ Проверить заявку</button>
+          <button type="reset">↺ Очистить</button>
+        </form>
+      </section>
+
+    </main>
+
+    <footer>
+      <p>Учебный проект. Словягин В. А., группа 251-951.</p>
+      <p>
+        Примеры контактов:
+        <a href="mailto:travel@example.com">travel@example.com</a>,
+        <a href="tel:+79990000000">+7 (999) 000-00-00</a>
+      </p>
+    </footer>
+
+    <a class="to-top" href="#top">Наверх ↑</a>
+  </body>
+</html>

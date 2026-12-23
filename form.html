@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Регистрация путешественника</title>
+    <link rel="stylesheet" href="CSS/normalize.css">
+    <link rel="stylesheet" href="CSS/style.css">
+  </head>
+  <body id="top">
+    <header>
+      <p class="site-title">
+        <img src="images/compass.svg" alt="" width="30" height="30">
+        Путешествия
+      </p>
+      <nav>
+        <a href="index.html">Главная</a>
+        <a href="index.html#order">Заказ путешествия</a>
+        <a href="form.html" target="_blank" rel="noopener">
+  Регистрация
+</a>
+      </nav>
+    </header>
+
+    <main>
+      <h1>Регистрация путешественника</h1>
+      <p>Учебная форма. Заполняйте её вымышленными данными.</p>
+      <p>Звёздочкой отмечены обязательные поля.</p>
+
+      <form action="result.html" method="get">
+        <fieldset>
+          <legend>Личная информация</legend>
+
+          <div class="field">
+            <label class="required-label" for="name">Имя</label>
+            <input id="name" name="name" type="text"
+              placeholder="Владислав" required>
+          </div>
+
+          <div class="field">
+            <label class="required-label" for="birthday">Дата рождения</label>
+            <input id="birthday" name="birthday" type="date" required>
+          </div>
+
+          <p>Пол</p>
+          <div class="choice">
+            <input id="male" name="gender" type="radio" value="male">
+            <label for="male">Мужской</label>
+          </div>
+          <div class="choice">
+            <input id="female" name="gender" type="radio" value="female">
+            <label for="female">Женский</label>
+          </div>
+
+          <div class="field">
+            <label class="required-label" for="password">Пароль</label>
+            <!-- У учебного пароля нет name: он не попадёт в адрес страницы. -->
+            <input id="password" type="password" minlength="8"
+              placeholder="Не менее 8 символов" required>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Контактные данные</legend>
+
+          <div class="field">
+            <label class="required-label" for="email">Электронная почта</label>
+            <input id="email" name="email" type="email"
+              placeholder="student@example.com" required>
+          </div>
+
+          <div class="field">
+            <label class="required-label" for="phone">Телефон</label>
+            <input id="phone" name="phone" type="tel"
+              placeholder="+7 (900) 123-45-67" required>
+          </div>
+
+          <p>Удобный интервал для связи. Можно выбрать несколько.</p>
+          <div class="choice">
+            <input id="morning" name="contact-time" type="checkbox" value="morning">
+            <label for="morning">Утро</label>
+          </div>
+          <div class="choice">
+            <input id="day" name="contact-time" type="checkbox" value="day">
+            <label for="day">День</label>
+          </div>
+          <div class="choice">
+            <input id="evening" name="contact-time" type="checkbox" value="evening">
+            <label for="evening">Вечер</label>
+          </div>
+          <div class="choice">
+            <input id="night" name="contact-time" type="checkbox" value="night">
+            <label for="night">Ночь</label>
+          </div>
+        </fieldset>
+
+        <button type="submit">✓ Проверить форму</button>
+        <button type="reset">↺ Очистить</button>
+      </form>
+    </main>
+
+    <footer>
+      <p>Учебный проект. Словягин В. А., группа 251-951.</p>
+      <p>
+        Примеры контактов:
+        <a href="mailto:travel@example.com">travel@example.com</a>,
+        <a href="tel:+79990000000">+7 (999) 000-00-00</a>
+      </p>
+    </footer>
+
+    <a class="to-top" href="#top">Наверх ↑</a>
+  </body>
+</html>

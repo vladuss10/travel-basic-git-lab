@@ -1,0 +1,390 @@
+@import url("https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap");
+* {
+  box-sizing: border-box;
+}
+
+
+/* Общее оформление */
+body {
+  margin: 0;
+  font-family: "Roboto", Arial, sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.6;
+  color: #222222;
+  background-color: #f3f6fa;
+}
+
+
+/* Шапка и меню */
+header {
+  padding: 20px;
+  background-color: #dcecff;
+  text-align: center;
+}
+
+.site-title {
+  margin: 0 0 10px;
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.site-title img {
+  vertical-align: middle;
+}
+
+/* Flex-контейнер — меню. Ссылки идут в ряд по центру.
+   Когда места мало, следующая ссылка переходит на новую строку. */
+nav {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* Flex-элемент — каждая ссылка внутри nav.
+   flex-basis задаёт ей начальную ширину. */
+nav > a {
+  flex-basis: 150px;
+}
+
+h1,
+h2,
+h3 {
+  color: #234f7d;
+}
+
+h1 {
+  font-size: 30px;
+  text-align: center;
+}
+
+h2 {
+  font-size: 24px;
+  text-align: center;
+}
+
+h3 {
+  font-size: 20px;
+}
+
+/* Содержимое страницы */
+main {
+  width: 92%;
+  max-width: 850px;
+  margin: 20px auto;
+}
+
+section {
+  margin-bottom: 30px;
+}
+
+
+/* Grid-контейнер — раздел путешествий. Две колонки поровну
+   делят свободную ширину. Между ними и между рядами по 16px. */
+.tours {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+/* Grid-элемент — заголовок раздела. Он занимает всю строку:
+   от первой линии сетки (1) до последней (-1).
+   Следом браузер расставляет карточки по одной в каждую ячейку. */
+.tours > h2 {
+  grid-column: 1 / -1;
+  margin-bottom: 0;
+}
+
+/* На узком экране карточки идут друг под другом. */
+@media (max-width: 700px) {
+  .tours {
+    grid-template-columns: 1fr;
+  }
+}
+.tour {
+  position: relative;
+  padding: 15px;
+  background-color: #ffffff;
+  border: 1px solid #b7c5d6;
+  border-radius: 6px;
+}
+
+.tour h3 {
+  padding-right: 90px;
+  color: #28613b;
+}
+
+.tour-label {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  padding: 3px 8px;
+  background-color: #dcecff;
+  border-radius: 4px;
+}
+
+figure {
+  margin: 0;
+}
+
+.tour-photo {
+  display: block;
+  width: 100%;
+  max-width: 600px;
+  height: 220px;
+  object-fit: cover;
+  border-radius: 4px;
+}
+
+figcaption {
+  font-size: 14px;
+  color: #555555;
+}
+
+.conditions {
+  max-height: 100px;
+  overflow: auto;
+  padding: 10px;
+  background-color: #ffffff;
+  border: 1px solid #b7c5d6;
+}
+
+
+/* Ссылки */
+a {
+  color: #155a9c;
+  text-decoration: none;
+}
+
+a:visited {
+  color: #695092;
+}
+
+a:hover,
+button:hover {
+  color: #ffffff;
+  background-color: #2868a0;
+}
+
+a:active,
+button:active {
+  color: #ffffff;
+  background-color: #153b5c;
+}
+
+a:focus,
+button:focus,
+input:focus,
+select:focus {
+  outline: 2px solid #e08a1e;
+  outline-offset: 2px;
+}
+
+
+/* Формы */
+form {
+  padding: 15px;
+  background-color: #ffffff;
+  border: 1px solid #b7c5d6;
+  border-radius: 6px;
+}
+
+fieldset {
+  min-width: 0;
+  margin: 0 0 20px;
+  padding: 15px;
+  border: 1px solid #b7c5d6;
+}
+
+legend {
+  font-weight: 700;
+}
+
+.field {
+  margin-bottom: 15px;
+}
+
+.field label {
+  display: block;
+  margin-bottom: 5px;
+}
+
+.field input,
+select {
+  width: 100%;
+  padding: 8px;
+  font: inherit;
+  border: 1px solid #8999aa;
+  border-radius: 4px;
+}
+
+input:required,
+select:required {
+  border: 2px solid #5982ab;
+}
+
+input:disabled {
+  background-color: #eeeeee;
+}
+
+.choice {
+  margin-bottom: 10px;
+}
+
+.choice input {
+  margin-right: 5px;
+}
+
+button {
+  margin: 5px;
+  padding: 10px;
+  font: inherit;
+  color: #234f7d;
+  background-color: #dcecff;
+  border: 1px solid #5982ab;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.choice input:checked + label {
+  color: #28613b;
+  font-weight: 700;
+  text-decoration: line-through;
+}
+
+
+/* Учебные примеры псевдоэлементов */
+::selection {
+  color: #ffffff;
+  background-color: #2868a0;
+}
+
+::placeholder {
+  color: #777777;
+  font-style: italic;
+}
+
+.required-label::after {
+  content: " *";
+  color: #a53131;
+}
+
+.pseudo-list li {
+  padding: 8px;
+}
+
+.pseudo-list li:nth-child(odd) {
+  background-color: #dcecff;
+}
+
+.pseudo-list li:nth-child(even) {
+  background-color: #e5f3df;
+}
+
+.pseudo-list li::marker {
+  color: #2868a0;
+}
+
+
+/* Подвал */
+footer {
+  padding: 15px 15px 60px;
+  background-color: #dcecff;
+  text-align: center;
+}
+
+footer p {
+  margin: 5px 0;
+}
+
+.to-top {
+  position: fixed;
+  right: 15px;
+  bottom: 15px;
+  z-index: 1;
+  padding: 8px;
+  background-color: #ffffff;
+  border: 1px solid #5982ab;
+  border-radius: 4px;
+}
+
+.tour:last-child {
+  grid-column: 1 / -1;
+  justify-self: center;
+}
+
+/* Печатная версия страницы */
+@page {
+  size: A4;
+  margin: 15mm;
+}
+
+@media print {
+  body {
+    background: white;
+    color: black;
+    font-size: 11pt;
+    line-height: 1.35;
+  }
+
+  /* Убираем элементы управления, фотографии и анимацию. */
+  header, .to-top, .pass-trip, .tour-photo, .tour a, #order, button {
+    display: none !important;
+  }
+
+  main {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+  }
+
+  section {
+    margin-bottom: 12px;
+  }
+
+  /* Для бумаги используем одну колонку без разрыва карточек. */
+  .tours {
+    display: block;
+  }
+
+  .tour {
+    width: 100%;
+    break-inside: avoid;
+    padding: 8px 12px;
+    margin-bottom: 8px;
+  }
+
+  .tour h3 {
+    margin: 0 0 5px;
+  }
+
+  .tour-label {
+    background: none;
+    padding: 0;
+  }
+
+  h1, h2, h3, .tour h3, figcaption, a {
+    color: black;
+  }
+
+  h1, h2 {
+    margin: 0 0 8px;
+    break-after: avoid;
+  }
+
+  p {
+    margin: 4px 0;
+  }
+
+  /* Печатаем все условия, включая текст внутри области прокрутки. */
+  .conditions {
+    max-height: none;
+    overflow: visible;
+  }
+
+  footer {
+    background: none;
+    padding: 8px 0;
+  }
+}

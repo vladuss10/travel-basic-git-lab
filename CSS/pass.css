@@ -1,0 +1,152 @@
+/* Из «Перекрёстка»: облака, дорога с разметкой, кузов, окна и два колеса. */
+.pass-scene {
+  position: relative;
+  height: clamp(210px, 32vw, 290px);
+  margin-top: 10px;
+  overflow: hidden;
+  border-radius: 6px;
+  background: #bfe4ef;
+}
+
+.pass-scene .cloud {
+  position: absolute;
+  width: 78px;
+  height: 15px;
+  border-radius: 30px;
+  background: white;
+  animation: pass-cloud 26s linear infinite;
+}
+
+.pass-scene .cloud::before {
+  content: "";
+  position: absolute;
+  bottom: 4px;
+  left: 18px;
+  width: 38px;
+  height: 23px;
+  border-radius: 50%;
+  background: white;
+}
+
+.cloud-1 { top: 16%; }
+.pass-scene .cloud-2 { top: 25%; animation-delay: -12s; }
+@keyframes pass-cloud {
+  from { left: -80px; }
+  to { left: 100%; }
+}
+
+.mountains {
+  position: absolute;
+  inset: 14% 0 0;
+  background: linear-gradient(#799aa9, #517763);
+  clip-path: polygon(0 60%, 16% 12%, 28% 47%, 50% 0, 68% 49%, 83% 14%, 100% 48%, 100% 100%, 0 100%);
+}
+
+/* Дорога, автобус и шлагбаум находятся на одном наклонном участке. */
+.pass-slope {
+  position: absolute;
+  top: 67%;
+  left: -3%;
+  width: 106%;
+  height: 32px;
+  transform: rotate(-8deg);
+}
+.pass-slope .road {
+  position: absolute;
+  inset: 0;
+  background: #47575b;
+  border-block: 3px solid #c8c2a8;
+}
+.road-line {
+  height: 2px;
+  margin-top: 15px;
+  background: repeating-linear-gradient(to right, #fff1bd 0 18px, transparent 18px 34px);
+}
+.pass-post {
+  position: absolute;
+  bottom: 100%;
+  left: 73%;
+  padding: 2px 6px;
+  background: #30594a;
+  color: white;
+  font-size: 13px;
+  transform: rotate(8deg);
+}
+
+.pass-scene .car {
+  position: absolute;
+  bottom: 60%;
+  width: 76px;
+  height: 40px;
+  animation: pass-drive 14s linear infinite;
+}
+.car-body {
+  position: absolute;
+  inset: 7px 0 4px;
+  border: 2px solid #594735;
+  background: #f5b657;
+  border-radius: 7px 11px 4px 4px;
+}
+.car-top {
+  position: absolute;
+  top: 1px;
+  left: 10px;
+  width: 30px;
+  height: 8px;
+  background: #9c5844;
+  border-radius: 3px;
+}
+.car-window {
+  position: absolute;
+  z-index: 1;
+  inset: 11px 6px auto;
+  height: 11px;
+  background: repeating-linear-gradient(to right, #385c69 0 13px, #f5b657 13px 17px);
+}
+.pass-scene .wheel {
+  position: absolute;
+  bottom: 0;
+  width: 13px;
+  height: 13px;
+  border: 4px solid #283539;
+  background: #c8c8bc;
+  border-radius: 50%;
+}
+.wheel-left { left: 9px; }
+.wheel-right { right: 9px; }
+
+/* left задаёт положение заднего края автобуса; 80px оставляют место перед стрелой. */
+@keyframes pass-drive {
+  0% { left: -80px; }
+  45%, 65% { left: calc(60% - 80px); }
+  100% { left: 105%; }
+}
+.gate {
+  position: absolute;
+  bottom: 60%;
+  left: 60%;
+  width: 5px;
+  height: 24px;
+  background: #374640;
+}
+.gate-arm {
+  position: absolute;
+  top: 0;
+  width: 33px;
+  height: 5px;
+  background: repeating-linear-gradient(to right, #bd5342 0 6px, #fff5dc 6px 12px);
+  transform-origin: left center;
+  animation: pass-gate 14s ease-in-out infinite;
+}
+/* Пока автобус стоит (45–65%), стрела поднимается. После проезда она опускается. */
+@keyframes pass-gate {
+  0%, 47%, 100% { transform: rotate(0deg); }
+  62%, 89% { transform: rotate(-85deg); }
+}
+
+#pass-pause:checked ~ .pass-scene * { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) {
+  .pass-scene * { animation-play-state: paused; }
+  .pass-scene .car { animation-delay: -7s; }
+  .pass-trip input, .pass-trip label { display: none; }
+}
