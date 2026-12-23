@@ -351,8 +351,10 @@ footer p {
   .tour {
     width: 100%;
     break-inside: avoid;
+    border-color: #888888;
+    border-radius: 0;
     padding: 8px 12px;
-    margin-bottom: 8px;
+    margin-bottom: 10px;
   }
 
   .tour h3 {
